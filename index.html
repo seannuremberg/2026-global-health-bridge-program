@@ -161,18 +161,21 @@
       display: flex;
       flex-direction: column;
       gap: 16px;
+      width: 100%;
     }
 
     .filters-row {
-      display: grid;
-      grid-template-columns: 1fr;
+      display: flex;
+      flex-direction: column;
       gap: 12px;
-      align-items: start;
+      width: 100%;
+      align-items: stretch;
     }
 
     @media (min-width: 768px) {
       .filters-row {
         display: flex;
+        flex-direction: row;
         flex-wrap: wrap;
         gap: 12px;
         align-items: start;
@@ -200,10 +203,18 @@
       display: flex;
       align-items: center;
       gap: 8px;
+      flex-wrap: wrap;
+      /* Allow search mode buttons to wrap if needed on very small screens */
+    }
+
+    .search-primary {
+      position: relative;
+      flex: 1;
+      min-width: 200px;
     }
 
     .search-box input {
-      flex: 1;
+      width: 100%;
       padding: 12px 16px;
       padding-left: 40px;
       padding-right: 12px;
@@ -225,6 +236,7 @@
       transform: translateY(-50%);
       color: var(--text-light);
       pointer-events: none;
+      z-index: 2;
     }
 
     .search-mode-toggle {
@@ -389,6 +401,8 @@
       padding-right: 36px;
       align-self: start;
       height: fit-content;
+      width: 100%;
+      max-width: 100%;
     }
 
     .filter-select:focus {
@@ -973,15 +987,17 @@
       <div class="controls-row">
         <div class="search-box">
           <div class="search-input-wrapper">
-            <input type="text" id="searchInput" placeholder="Search sessions, speakers, topics..." autocomplete="off">
-            <span class="search-icon">🔍</span>
+            <div class="search-primary">
+              <input type="text" id="searchInput" placeholder="Search sessions, speakers, topics..." autocomplete="off">
+              <span class="search-icon">🔍</span>
+              <div class="autocomplete" id="autocomplete"></div>
+            </div>
             <div class="search-mode-toggle">
               <button class="search-mode-btn active" data-mode="all" type="button">All</button>
               <button class="search-mode-btn" data-mode="sessions" type="button">Sessions</button>
               <button class="search-mode-btn" data-mode="people" type="button">Speakers</button>
             </div>
             <button class="clear-search-btn" id="clearSearchBtn" type="button" style="display: none;">Clear</button>
-            <div class="autocomplete" id="autocomplete"></div>
           </div>
         </div>
         <div class="filters-row">
